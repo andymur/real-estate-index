@@ -20,7 +20,7 @@ Despite the project name, the current MVP is a personal property search assistan
 | Property type | Residential apartments |
 | Search input | Reusable profiles or ad hoc natural-language criteria |
 | Execution | Explicitly initiated by the user |
-| Output | In-chat listings and supported comparisons or reformatted results |
+| Output | In-chat listings, profile search links and supported comparisons or reformatted results |
 | Storage | GitHub for project documentation, instructions and configuration only |
 | Infrastructure | No custom backend, database, scheduler or separate agent processes |
 
@@ -51,6 +51,7 @@ profiles
 show malaga-150k
 search
 search malaga-150k
+search-link malaga-150k
 search apartments in Malaga, 80–100 m², up to 170000 EUR
 format-results markdown
 ```
@@ -65,6 +66,7 @@ The example profile is planned and must exist before a named search can use it. 
 | `search` | Select a profile or supply ad hoc criteria. |
 | `search <profile-id>` | Run an interactive personal search with the selected profile. |
 | `search <criteria>` | Run an interactive personal search using natural-language criteria. |
+| `search-link <profile-id>` | Return a profile-based source search URL for manual browsing, with filter limitations. |
 | `format-results markdown` | Present existing results as an in-chat comparison table. |
 | `format-results csv` | Present existing results as in-chat CSV text only where the source permits the format and intended use; otherwise offer a supported comparison. |
 
@@ -81,6 +83,8 @@ flowchart TD
     S --> T[Idealista integration]
     T --> S
     S --> R[Current conversational results]
+    S --> L[Profile search link]
+    L --> O[In-chat presentation]
     A --> F[Result formatting skill]
     R --> F
     M[Logical data model] --> S
@@ -92,7 +96,7 @@ flowchart TD
 1. Load current project instructions and relevant skill definitions.
 2. Resolve a search profile or interpret the user's search criteria.
 3. Execute an explicitly requested personal search using supported source parameters.
-4. Present the returned listings with their original links and relevant limitations.
+4. Present the returned listings with their original links and relevant limitations, or the search URL alone when `search-link` is requested.
 5. Optionally reformat or compare the intended results already available in the active conversation, without additional retrieval for formatting or persistent writes.
 
 Each search is an independent personal property discovery request. The latest retrieval is not a guarantee of listings published today. Asking prices are not completed transaction prices, and returned listings are not a comprehensive market sample.
@@ -137,6 +141,7 @@ The data model defines the conversational interface, not a storage schema. The s
 3. Validate a manual named-profile search and an ad hoc search.
 4. Validate profile listing and inspection, and in-chat reformatting without another source call.
 5. Verify handling of missing profiles, unavailable result sets, unsupported filters, formats and source errors.
+6. Validate link-only mode and its source-specific URL filters.
 
 The documentation and command vocabulary are defined; end-to-end execution, source fields and supported presentation formats still require validation. Unsupported operations must be reported rather than worked around.
 
