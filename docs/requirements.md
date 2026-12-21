@@ -93,6 +93,10 @@ Keep assessments transparent and evidence-based. Do not introduce unapproved sco
 
 No separate report generation or scoring engine is required.
 
+### FR-05 — Profile search link
+
+Support the user-initiated command `search-link <profile-id>` and equivalent natural-language requests, to provide a clickable source search URL for manual browsing by the user. Reuse FR-01 profile resolution and FR-02 criteria semantics, including the optional publication-age criterion and requested sorting. Use a matching source-provided URL or verified URL mappings; if needed, resolve the URL through a permitted single interactive personal search. Preserve source-returned URLs exactly, disclose unsupported or unverified filters and exclusions, and do not invent URLs. Do not present a listing table, replace the current result set, open the URL on the user's behalf, persist results or bypass source limits.
+
 ## 3. Non-functional requirements
 
 | ID | Requirement | Description |
@@ -117,6 +121,7 @@ Each search is an independent personal property discovery request. There is no s
 ## 5. Acceptance criteria
 
 - A user can invoke a search with an existing profile.
+- A user can request a profile search link and see the applicable filters, ordering and limitations without a listing table or a change to the current result set.
 - A user can invoke a search with natural-language criteria without creating a profile first.
 - The system respects the requested criteria and reports source limitations.
 - The user can request a supported in-chat result presentation without repeating the search.
