@@ -33,7 +33,7 @@ exclusions:
   - Bare ownership
 
 search:
-  max_results: 10
+  max_results: 100
   sort_by: newest
 
 presentation:
