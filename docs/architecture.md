@@ -15,7 +15,7 @@ The scope is defined in [requirements.md](requirements.md). No custom backend, d
 | ChatGPT assistant | Interpret user commands, load relevant project instructions and coordinate skill execution. |
 | Project instructions (`AGENTS.md`) | Common rules governing project behaviour and tool usage. |
 | Search profiles (`config/profiles/`) | User-defined search criteria, preferences and presentation options. |
-| Property search skill | Resolve search input, invoke the supported source integration and present personal search results. |
+| Property search skill | Resolve search input, invoke the supported source integration and present personal search results or a profile search URL. |
 | Idealista integration | Provide listings for interactive personal property discovery, subject to its capabilities and usage restrictions. |
 | Data model (`docs/data-model.md`) | Define the logical listing and search-result fields, their semantics and presentation conventions. |
 | Result formatting skill | Present already available results in the requested supported in-chat format, without additional retrieval. |
@@ -34,6 +34,8 @@ flowchart TD
     S --> T[Idealista integration]
     T --> S
     S --> R[Current conversational results]
+    S --> L[Profile search link]
+    L --> O[In-chat presentation]
     A --> F[Result formatting skill]
     R --> F
     M[Data model] --> S
@@ -60,6 +62,16 @@ search apartments in Malaga, around 80-100 m², up to 170000 EUR
 3. Translate search criteria into supported source parameters and execute the explicitly requested personal search.
 4. Present the returned listings according to the agreed data model, retaining original links, missing-value information and relevant source limitations.
 
+### Search link
+
+Example invocation: `search-link malaga-150k`.
+
+1. Load the property search skill and current named profile, using the same criteria resolution as `search`.
+2. Resolve a matching source-provided search URL or use verified source URL mappings. If necessary and permitted, use one interactive personal search through the supported integration to obtain the original URL.
+3. Present the link, applicable filters, sorting and limitations for the user to open manually. Do not present listings, replace the current result set, browse the link for the user or persist results.
+
+This is a link-only mode of the property search skill, not a separate skill or integration. URL mappings and source support must be verified; do not invent unavailable filters.
+
 ### Format results
 
 Example invocations:
@@ -75,7 +87,7 @@ format-results csv
 
 Formatting must not initiate a new search, refresh listings, combine search sessions, create files or write results to GitHub. If results are unavailable or the requested use is unsupported, explain the limitation and offer a supported alternative.
 
-Both commands may also be expressed in natural language.
+All commands may also be expressed in natural language.
 
 ## 5. Data and configuration boundaries
 
@@ -118,6 +130,7 @@ Validate the smallest end-to-end workflow first:
 3. Verify that the assistant can read the profile and skills and perform a supported user-initiated personal search.
 4. Verify that the formatting skill can present existing results without calling the property source again or persisting listings.
 5. Handle missing profiles, unavailable results, unsupported filters and integration failures explicitly.
+6. Validate link-only mode against a current profile, including supported URL filters, limitations and preservation of previous results.
 
 The supported source fields, search behaviour and presentation formats must be confirmed before treating them as implemented capabilities. If a capability is unavailable or not permitted, report the limitation rather than designing or invoking a workaround.
 
