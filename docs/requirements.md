@@ -24,6 +24,7 @@ A search profile may specify:
 - Source, country, region, city or district.
 - Transaction type and property type.
 - Price range, floor area, number of bedrooms and other mandatory criteria.
+- Optional maximum publication age in days, applied as a rolling date criterion when explicitly configured and supported.
 - Optional preferences and exclusions.
 - Preferred result limit, sorting and presentation format, where supported.
 
