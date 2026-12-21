@@ -166,7 +166,7 @@ Each search should present relevant contextual information independently of indi
 | `sorting` | Applied sorting, if known. |
 | `limitations` | Unsupported criteria, missing information or source limitations. |
 
-The search execution date must not be confused with the publication date of individual advertisements.
+The search execution date must not be confused with the publication date of individual advertisements. A configured `criteria.publication_date.max_age_days` denotes the maximum publication age in calendar days relative to that search date (inclusive), not the age since the last listing update. Report the requested window and whether the source filter was verified; if individual publication dates are unavailable, leave them unknown.
 
 ## 5. Default presentation
 
