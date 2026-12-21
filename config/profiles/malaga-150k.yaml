@@ -1,0 +1,40 @@
+id: malaga-150k
+description: Affordable family homes in Malaga
+
+source: idealista
+
+criteria:
+  location:
+    country: ES
+    province: Málaga
+    city: Málaga
+
+  transaction_type: sale
+  property_type: any # Any residential property type
+
+  price_eur: { min: 80000, max: 150000 }
+  area_m2: { min: 80, max: 120 }
+  bedrooms: { min: 2 }
+  bathrooms: { min: 1 }
+
+preferences:
+  balcony: true
+  elevator: true
+  condition: good
+
+  additional:
+    - Quiet residential neighbourhood
+    - Good public transport connections
+    - Schools and supermarkets nearby
+
+exclusions:
+  - Occupied properties
+  - Auctions
+  - Bare ownership
+
+search:
+  max_results: 10
+  sort_by: newest
+
+presentation:
+  format: markdown
