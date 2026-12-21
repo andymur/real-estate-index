@@ -16,6 +16,7 @@ criteria:
   area_m2: { min: 80, max: 120 }
   bedrooms: { min: 2 }
   bathrooms: { min: 1 }
+  publication_date: { max_age_days: 30 }
 
 preferences:
   balcony: true
