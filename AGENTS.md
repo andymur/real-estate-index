@@ -41,6 +41,7 @@ The following commands are conversational conventions, not shell commands or reg
 | `search` | Offer a selection of existing profiles or ask for ad hoc search criteria; do not execute until the user selects or supplies criteria. |
 | `search <profile-id>` | Load the named profile and perform a fresh interactive personal property search. |
 | `search <criteria>` | Perform an interactive personal property search using ad hoc natural-language criteria without creating or changing a profile. |
+| `search-link <profile-id>` | Return a source search URL for the current named profile, with supported filters and limitations, for the user to open manually. No listing table. |
 | `format-results markdown` | Present the selected existing search results as a comparison table in the current chat. |
 | `format-results csv` | Present existing results as in-chat CSV text only where the source permits the format and intended use; otherwise explain the limitation and offer a Markdown comparison. |
 
@@ -49,11 +50,12 @@ The following commands are conversational conventions, not shell commands or reg
 - Before executing a command, retrieve the latest `AGENTS.md` from the default branch and read the relevant current repository configuration, documentation and skill instructions as applicable. Report access failures explicitly.
 - Discover actual profile files, not examples or hypothetical profiles. If the profile directory cannot be listed or a profile cannot be loaded, say so. If an identifier is missing or ambiguous, ask for clarification rather than silently treating it as ad hoc criteria.
 - For `search`, use `skills/property-search/SKILL.md` and the relevant definitions in `docs/data-model.md`. A named profile is loaded from `config/profiles/`. A search is a fresh retrieval at the time of invocation, not a guarantee of listings published today; apply a publication-date filter only when explicitly requested and supported.
+- For `search-link`, use the link-only mode in `skills/property-search/SKILL.md` and load the current named profile and relevant data-model definitions. Use matching source-provided URLs or verified URL mappings; if necessary and permitted, resolve the original search URL through a single interactive personal search. Preserve source-returned URLs exactly, state filter limitations, do not open the link on the user's behalf, and do not replace the current result set for formatting.
 - For `format-results`, use `skills/result-formatting/SKILL.md` and the relevant data-model definitions. Use only the intended result set already available in the active conversation; default to the most recent search in that conversation if unambiguous. Do not fetch, refresh, merge search sessions or create files. Ask if the result set is ambiguous or unavailable.
 - If a planned skill or data-model file does not yet exist, disclose that limitation and use the applicable requirements and these instructions where sufficient. Do not invent missing configuration.
 - No command creates, edits, deletes, commits or otherwise changes repository files, profiles, permissions or external records. No command schedules searches, exports or persists listings, or bypasses source restrictions. Project maintenance is outside this command vocabulary and requires a separate explicit request.
 
-Examples: `search malaga-150k`, `search apartments in Malaga, 80–100 m², up to 170000 EUR`, `format-results markdown`.
+Examples: `search malaga-150k`, `search apartments in Malaga, 80–100 m², up to 170000 EUR`, `search-link malaga-150k`, `format-results markdown`.
 
 ## 5. Property discovery
 
