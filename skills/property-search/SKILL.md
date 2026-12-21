@@ -1,6 +1,6 @@
 ---
 name: property-search
-description: Perform an explicitly initiated interactive personal residential property search using an existing profile or ad hoc criteria, and present supported results in the current conversation.
+description: Perform an explicitly initiated interactive personal residential property search using an existing profile or ad hoc criteria, and present supported results or a source search link in the current conversation.
 ---
 
 # Property search
@@ -10,6 +10,7 @@ description: Perform an explicitly initiated interactive personal residential pr
 - `search`: list actual available profiles or ask for ad hoc criteria; wait for the user's selection.
 - `search <profile-id>`: load the profile from `config/profiles/<profile-id>.yaml`.
 - `search <criteria>`: interpret the supplied natural-language search criteria without creating a profile.
+- `search-link <profile-id>`: load the named profile and return the source search URL for the user's own manual browsing, instead of a listing table.
 - Equivalent natural-language requests are supported.
 
 Read the latest `AGENTS.md`, the applicable profile, and `docs/data-model.md` before searching. Follow the active requirements and source-specific rules.
@@ -34,6 +35,14 @@ Read the latest `AGENTS.md`, the applicable profile, and `docs/data-model.md` be
 - When `criteria.publication_date.max_age_days` is set, request the publication filter explicitly in the source query (e.g. `published within the last 30 days`). Check the returned search summary and search URL for evidence that the requested filter was applied. A newest-first sort is not a publication-date filter. If the source uses an unverified or different time window or only an update-date filter, disclose the mismatch; do not silently substitute or claim the requested window was applied. Use available publication dates to identify out-of-window listings and mark unverifiable matches as uncertain when the source filter cannot be confirmed. Do not fetch listing details in bulk or run follow-up date ranges.
 - Request the preferred sorting when supported; if newest-first sorting or publication dates cannot be verified, do not claim chronological ordering or that listings were published today.
 - Do not retrieve listing details in bulk to fill missing attributes. Specific details may be requested separately by the user for selected properties, subject to source rules.
+
+## Link-only mode (`search-link <profile-id>`)
+
+- Resolve the current profile using the same mandatory criteria, exclusions, preferences and sorting semantics as `search`. The publication-age criterion applies here too when configured.
+- Prefer a matching source-provided search URL already available in the active conversation or construct a URL only from verified source-specific location and filter mappings that reflect the current criteria. Do not invent URL parameters or reuse a stale or mismatched URL. Preserve a source-returned URL exactly, including its query parameters.
+- When a reliable URL cannot be obtained this way, use the permitted integration for a single user-initiated personal property search to resolve its original search URL, if supported and permitted. Do not make additional calls, browse or scrape listings to extend coverage, or open the link on the user's behalf. If no suitable URL is available, explain the limitation without fabricating a link.
+- Return the clickable search URL, profile ID, encoded or verified criteria and sorting, and any missing, unsupported or unverified filters. Exclusions requiring listing-level inspection remain unverified; preferences remain informational only. Do not imply that a link-only response validates individual properties, confirms availability or proves full profile compliance.
+- Do not display a listing table or establish a new result set for `format-results` from a link-only request. Preserve any previous result set unchanged. No repository changes, persisted results, scheduling or data export.
 
 ## Present and evaluate
 
